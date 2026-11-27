@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Thanksmas Meal Plan</title>
+
+    <style>
+		:root {
+			--default-font-family: Trebuchet MS, sans-serif;
+			--default-font-size: 16px;
+			--default-font-color: black;
+		}
+		body {
+			background-color: #fffaeb;
+		}
+		h1 {
+			font-family: var(--default-font-family);
+			color: #faf3de;
+			text-align: center;
+			background-color: #44523b;
+			padding: 15px;
+			border-radius: 15px;
+			font-size: 20px;
+		}
+		.dayHeader {
+			box-sizing: border-box;
+			width: 100%;
+			height: 40px;
+			margin: 20px 0 0 0;
+			padding: 8px 0px 8px 8px;
+			background-color: #d5d9c5;
+			border-radius: 15px;
+			display: flex;
+			flex-direction: center;
+			align-items: center;
+			
+			font-family: var(--default-font-family);
+			font-size: 16px;
+		}
+		.dayMenuBox {
+			width: 100%;
+			min-height: 100px;
+			box-sizing: border-box;
+			margin-bottom: 20px;
+
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: flex-start;
+			gap: 10px;
+		}
+		.dishEntryBlue {
+			border: 3px solid white;
+			border-radius: 10px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+			background-color: white;
+			padding: 5px;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			justify-content: center;
+			gap: 0;
+			flex-shrink: 0;
+
+			width: 170px;
+			height: 60px;
+
+			font-family: var(--default-font-family);
+			font-size: 14px;
+			
+			cursor: pointer;
+		}
+		.dishEntryBlue:hover{
+			background-color: #f5f5f5;
+			border-color: #f5f5f5;
+		}
+		.dishEntryGray {
+			border: 3px dashed #d6d6d6;
+			border-radius: 10px;
+			background-color: #f0f0f0;
+			padding: 5px;
+			
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+
+			width: 170px;
+			height: 60px;
+
+			font-family: var(--default-font-family);
+			font-size: 14px;
+			color: #a3a3a3;
+
+			cursor: pointer;
+		}
+		.addDishButton {
+			font-size: 50px;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		.addDishButton:hover {
+			background-color: #d6d6d6;
+			border-color: #bdbdbd;
+		}
+		dialog {
+			border: none;
+			border-radius: 12px;
+			padding: 25px;
+			width: 350px;
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+			font-family: var(--default-font-family);
+		}
+
+		dialog::backdrop {
+			background-color: rgba(0, 0, 0, 0.4);
+		}
+
+		dialog h2 {
+			margin-top: 0;
+		}
+
+		#dishForm {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		#dishForm input {
+			padding: 8px;
+			margin-bottom: 10px;
+			font-family: inherit;
+			font-size: 16px;
+		}
+
+		.dialogButtons {
+			display: flex;
+			justify-content: flex-end;
+			gap: 10px;
+			margin-top: 10px;
+		}
+
+		.dialogButtons button {
+			padding: 8px 14px;
+			cursor: pointer;
+		}
+		
+		select {
+			padding: 8px;
+			margin-bottom: 10px;
+			font-family: inherit;
+			font-size: 16px;
+		}
+		#nameField {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+		.dishEntryGray:not(.addDishButton):hover {
+			background-color: #d6d6d6;
+			border-color: #bdbdbd;
+		}
+		#notesField {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		#notesField textarea {
+			padding: 8px;
+			margin-bottom: 10px;
+			font-family: inherit;
+			font-size: 16px;
+			resize: vertical;
+		}
+		.dialogHeader {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+
+		.dialogHeader h2 {
+			margin-bottom: 0;
+		}
+
+		#deleteDish {
+			display: none;
+			border: none;
+			background: transparent;
+			font-size: 20px;
+			cursor: pointer;
+			color: #888;
+			padding: 4px;
+		}
+
+		#deleteDish:hover {
+			color: #b22222;
+		}
+		@media (max-width: 600px) {
+			.dayMenuBox {
+				min-height: 100px;
+				margin-bottom: 25px;
+			}
+		}
+
+    </style>
+</head>
+
+<body>
+
+	<h1>2026 Thanksmas Meal Plan</h1>
+
+    <main>
+
+		<div class="dayHeader"><u><b>Friday, December 4th</b> - Dinner</u></div>
+		
+		<div class="dayMenuBox" data-date="2026-12-04" data-meal="Dinner">
+			<div class="dishEntryGray addDishButton">
+				+
+			</div>
+		</div>
+		
+		<div class="dayHeader"><u><b>Saturday, December 5th</b> - Lunch</u></div>
+		
+		<div class="dayMenuBox" data-date="2026-12-05" data-meal="Lunch">
+			<div class="dishEntryGray addDishButton">
+				+
+			</div>
+		</div>
+		
+		<div class="dayHeader"><u><b>Saturday, December 5th</b> - Thanksgiving Dinner</u></div>
+		
+		<div class="dayMenuBox" data-date="2026-12-05" data-meal="Thanksgiving Dinner">
+			<div class="dishEntryGray addDishButton">
+				+
+			</div>
+		</div>
+		
+		<div class="dayHeader"><u><b>Sunday, December 6th</b> - Lunch</u></div>
+		
+		<div class="dayMenuBox" data-date="2026-12-06" data-meal="Lunch">
+			<div class="dishEntryGray addDishButton">
+				+
+			</div>
+		</div>
+		
+		<div class="dayHeader"><u><b>Other</b></u></div>
+		
+		<div class="dayMenuBox" data-date="other" data-meal="other">
+			<div class="dishEntryGray addDishButton">
+				+
+			</div>
+		</div>
+
+    </main>
+	
+	<dialog id="dishDialog">
+
+		<div class="dialogHeader">
+			<h2 id="dialogTitle">Add a Dish</h2>
+			<button type="button" id="deleteDish" title="Delete dish">🗑</button>
+		</div>
+
+		<form id="dishForm">
+
+			<label for="entryType">What would you like to do?</label>
+			<select id="entryType">
+				<option value="signup">Sign up for a dish</option>
+				<option value="recommendation">Add a recommendation</option>
+			</select>
+
+			<label for="dishName">Dish:</label>
+			<input type="text" id="dishName" required>
+
+			<div id="nameField">
+				<label for="personName">Name:</label>
+				<input type="text" id="personName" required>
+			</div>
+			
+			<div id="notesField">
+				<label for="dishNotes">Notes (optional):</label>
+				<textarea id="dishNotes" rows="3"></textarea>
+			</div>
+
+			<div class="dialogButtons">
+				<button type="button" id="cancelDish">Cancel</button>
+				<button type="submit" id="submitDish">Add Dish</button>
+			</div>
+
+		</form>
+
+	</dialog>
+
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+		const dishDialog = document.getElementById("dishDialog");
+		const dishForm = document.getElementById("dishForm");
+
+		const dishName = document.getElementById("dishName");
+		const personName = document.getElementById("personName");
+		const notesField = document.getElementById("notesField");
+		const dishNotes = document.getElementById("dishNotes");
+
+		const cancelDish = document.getElementById("cancelDish");
+		
+		const deleteDish = document.getElementById("deleteDish");
+
+		let activeMenuBox = null;
+		let editingEntry = null;
+		let editingCard = null;
+		
+		const entryType = document.getElementById("entryType");
+		const nameField = document.getElementById("nameField");
+
+		// Connect to Supabase
+		const SUPABASE_URL = "https://xdsgmgvjzgcnbutolhcj.supabase.co";
+		const SUPABASE_KEY = "sb_publishable_Q_vpgZxkPkmdb0nGraB16A_a8gFiyCg";
+
+		const supabaseClient = window.supabase.createClient(
+			SUPABASE_URL,
+			SUPABASE_KEY
+		);
+		
+		entryType.addEventListener("change", function() {
+		
+		notesField.style.display = entryType.value === "signup" ? "flex" : "none";
+
+			if (entryType.value === "recommendation") {
+				nameField.style.display = "none";
+				personName.required = false;
+			} 
+			else {
+				nameField.style.display = "flex";
+				personName.required = true;
+			}
+
+		});
+
+		// Open popup when clicking a gray plus
+		document.querySelectorAll(".addDishButton").forEach(button => {
+			button.addEventListener("click", function() {
+				activeMenuBox = this.parentElement;
+				
+				deleteDish.style.display = "none";
+				
+				dishNotes.value = "";
+				notesField.style.display = "flex";
+				editingEntry = null;
+				editingCard = null;
+
+				dishForm.reset();
+				
+				entryType.value = "signup";
+				notesField.style.display = "flex";
+				dishNotes.value = "";
+
+				nameField.style.display = "flex";
+				personName.required = true;
+
+				document.getElementById("dialogTitle").textContent = "Add a Dish";
+				document.getElementById("submitDish").textContent = "Add Dish";
+
+				dishDialog.showModal();
+				dishName.focus();
+			});
+		});
+
+		// Close popup when clicking Cancel
+		cancelDish.addEventListener("click", function() {
+			editingEntry = null;
+			editingCard = null;
+			deleteDish.style.display = "none";
+			dishDialog.close();
+		});
+
+		// Add new dish when submitting the form
+		dishForm.addEventListener("submit", async function(event) {
+			event.preventDefault();
+
+			const dishData = {
+				meal_date: activeMenuBox.dataset.date,
+				meal_name: activeMenuBox.dataset.meal,
+				dish: dishName.value,
+				person: entryType.value === "signup" ? personName.value : null,
+				notes: entryType.value === "signup" ? dishNotes.value : null
+			};
+
+			let data;
+			let error;
+
+			if (editingEntry) {
+				// Update an existing entry
+				({ data, error } = await supabaseClient
+					.from("meal_signups")
+					.update(dishData)
+					.eq("id", editingEntry.id)
+					.select()
+					.single());
+			} else {
+				// Create a new entry
+				({ data, error } = await supabaseClient
+					.from("meal_signups")
+					.insert([dishData])
+					.select()
+					.single());
+			}
+
+			if (error) {
+				console.error("Supabase error:", error);
+				alert("Could not save your dish. Check the console for details.");
+				return;
+			}
+
+			// Remove the old card if we were editing
+			if (editingCard) {
+				editingCard.remove();
+			}
+
+			// Display the updated or newly created card
+			displayDish(data, activeMenuBox);
+
+			// Reset everything
+			editingEntry = null;
+			editingCard = null;
+
+			dishForm.reset();
+			nameField.style.display = "flex";
+			personName.required = true;
+
+			document.getElementById("dialogTitle").textContent = "Add a Dish";
+			document.getElementById("submitDish").textContent = "Add Dish";
+			deleteDish.style.display = "none";
+
+			dishDialog.close();
+		});
+		
+		function displayDish(entry, menuBox) {
+			const newEntry = document.createElement("div");
+
+			newEntry.className = entry.person ? "dishEntryBlue" : "dishEntryGray";
+
+			const textContainer = document.createElement("div");
+
+			const dishText = document.createElement("b");
+			dishText.textContent = entry.dish;
+			textContainer.appendChild(dishText);
+			
+			if (entry.person) {
+				const personText = document.createElement("div");
+				personText.textContent = entry.person;
+				textContainer.appendChild(personText);
+			}
+
+			if (entry.notes) {
+				const notesText = document.createElement("div");
+				notesText.textContent = entry.notes;
+				notesText.style.fontSize = "10px";
+				textContainer.appendChild(notesText);
+			}
+			newEntry.appendChild(textContainer);
+
+			// Clicking an existing entry opens it for editing
+			newEntry.addEventListener("click", function() {
+				activeMenuBox = menuBox;
+				editingEntry = entry;
+				editingCard = newEntry;
+
+				dishForm.reset();
+
+				dishNotes.value = entry.notes || "";
+				notesField.style.display = entry.person ? "flex" : "none";
+
+				entryType.value = "signup";
+				dishName.value = entry.dish;
+				personName.value = entry.person || "";
+
+				nameField.style.display = "flex";
+				personName.required = true;
+
+				notesField.style.display = "flex";
+
+				document.getElementById("dialogTitle").textContent = "Edit Dish";
+				document.getElementById("submitDish").textContent = "Save Changes";
+				deleteDish.style.display = "block";
+
+				dishDialog.showModal();
+				dishName.focus();
+			});
+
+			const plusButton = menuBox.querySelector(".addDishButton");
+			menuBox.insertBefore(newEntry, plusButton);
+
+			return newEntry;
+		}
+
+		async function loadDishes() {
+
+			// Retrieve all saved entries
+			const { data, error } = await supabaseClient
+				.from("meal_signups")
+				.select("*")
+				.order("created_at", { ascending: true });
+
+			// Check for errors
+			if (error) {
+				console.error("Could not load dishes:", error);
+				return;
+			}
+
+			// Go through each saved entry
+			data.forEach(entry => {
+
+				// Find the matching meal section
+				const menuBox = [...document.querySelectorAll(".dayMenuBox")].find(box =>
+					box.dataset.date === entry.meal_date &&
+					box.dataset.meal === entry.meal_name
+				);
+
+				// Display the dish in that section
+				if (menuBox) {
+					displayDish(entry, menuBox);
+				}
+
+			});
+
+		}
+
+		deleteDish.addEventListener("click", async function() {
+
+			if (!editingEntry) return;
+
+			if (!confirm(`Delete "${editingEntry.dish}"?`)) {
+				return;
+			}
+
+			const { error } = await supabaseClient
+				.from("meal_signups")
+				.delete()
+				.eq("id", editingEntry.id);
+
+			if (error) {
+				console.error("Could not delete dish:", error);
+				alert("Could not delete this dish.");
+				return;
+			}
+
+			editingCard.remove();
+
+			editingEntry = null;
+			editingCard = null;
+
+			dishDialog.close();
+
+		});
+
+		loadDishes();
+		
+    </script>
+
+</body>
+</html>
